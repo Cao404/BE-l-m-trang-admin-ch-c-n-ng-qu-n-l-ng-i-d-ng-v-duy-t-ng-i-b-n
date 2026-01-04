@@ -72,7 +72,7 @@ WHERE ma_khach_hang = @Id;";
         await conn.OpenAsync();
         using var rd = await cmd.ExecuteReaderAsync();
         if (!await rd.ReadAsync()) return null;
-
+        //////
         return new KhachHangDto
         {
             MaKhachHang = rd.GetInt32(rd.GetOrdinal("ma_khach_hang")),
